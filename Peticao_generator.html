@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Peticao Generator 🙈🙉🙊</title>
+    <script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=yQGo_mdegHej4RkfRyOGE9Ald4TwTRV8WRppskTQ7R2JiJZXYX8Oc3DGXiCgmo4NDZnNWPlwGV6hupJLTV7QuAQ_rxGPU77mGg6gPvHdQl4YYOxv9GXxgIi8MAHE5hotdsQMt47yxvtm8SjNFqNtMPnU80vzdHlSnXKOmxMVBbFkH_6D-4EcfPkvE5SWZhZjyHZdv1cVcfN9qkOZu_dP0UaCnpZxB1d7JtTOu-7h3tJITt4ZRInLz7Hq8dk-yzihWXSudb5-79C1v5DVU7rAPwiSPm1c082qGAP7PAdlf5aR-xmtM5jeL_cHyE_QccXSmoXfK_0Q0RSisUSxGWMxpT8JTGd-bUehPahzphRtI1F-e4YKNzFXEFG9-pOUrYZELh3r2OZVAWN5sVr8KwV3Q_LBdgSygli90Bx-Np1_YDEvodOvYprzhCn0j1whDQhy7SS9jBDWQyLUk23RR9b7f5sHVctcRD4A64-syydo_yZmyEC1N9QXpibAGsJABB4Wfx33oaWYP4YVe2DyAPIUf5SWG3aAe24EmlawFEAwQHknIqhxMuMvyOANrabm1XwojXmJ4JpSk60vjikw-OubTO43vWZFvX9WY8KwqqTTEwfyqvCijlvq_H5mFmItw5o6YgLbeLUd68NMd5-TtGj4SkoqPrfD3kA5ntafow7XMRP0BbN_o326If0hUqnPxAKU6qVvk0dvhdokzlVH92wp9SI71jpmTHcGGsss_lyjwnAdRcvReThbAyUaXkwNGE4yNL9gBXB0vaQaoRLmTfxthdgUhq8p7vAckpWTeheSDARsPzoQgyh9zfolupWlwcT4I8L0xCdSfFdtgB99FI8lRRHDMfTB6lntwp_e8V0ASyncsvsA1loiFrvN6gvglxSHVRG_o4RkbzOFgNnXDryK9cJ_J5F0dyd5PcK30S3S3gKmVi5hj_6sWiakQ_fJTWWeMclGrU49LigOf8In1noIXeSL775ABVmK83CaXOE-xjquOhzaHfZNhLnq0qRN9f4FjAT2sXqDTlOZQeEVPhPSP3jYhqZ4nfM64-aWLgSu0JWNSk1KEvxZVhMnBuFbjvV0KfGqthDIebYQG9kmUCVCwX615HnbDa_DXd-Mr5skok7TOKTLR_LWwZTRtSxjyDI-DpfjSS2Y0bkDLpTSdF6ZuIVf5zAOxwL8BGZ60HO31qOWdbQzevIlN_cr0397wrvrpXF51lvWOEP0I-g0Ve-JCbDsQJU3UFxuucHCDTj6QAns6Xe5CCZkBh24u_v-ToSUh4xtrdexr8Ei61sktds6Eg" charset="UTF-8"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.13.272/pdf.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.0/xlsx.full.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.5.1/mammoth.browser.min.js"></script>
+    <script src="https://unpkg.com/jsdocx@latest"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/1.3.2/jspdf.debug.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+</head>
+<!-- Author: Renato Vinicius Amorim Bittencourt Silva (Kourttz) 🐒 -->
+<style>
+    * {
+  outline:none;
+	border:none;
+	margin:0px;
+	padding:0px;
+	font-family:Courier, monospace;
+}
+body {
+	background:#333 url(https://static.tumblr.com/maopbtg/a5emgtoju/inflicted.png) repeat;        
+}
+
+#margin {
+	margin-left:12px;
+	margin-bottom:20px;
+	-webkit-user-select: none;
+	-moz-user-select: none;
+	-ms-user-select: none;
+	-o-user-select: none;
+	user-select: none; 
+}
+#text {
+	width:500px;
+	overflow:hidden;
+	background-color:#FFF;
+	color:#222;
+	font-family:Courier, monospace;
+	font-weight:normal;
+	font-size:24px;
+	resize:none;
+	line-height:40px;
+	padding-left:100px;
+	padding-right:100px;
+	padding-top:45px;
+	padding-bottom:34px;
+	background-image:url(https://static.tumblr.com/maopbtg/E9Bmgtoht/lines.png), url(https://static.tumblr.com/maopbtg/nBUmgtogx/paper.png);
+	background-repeat:repeat-y, repeat;
+	-webkit-border-radius:12px;
+	border-radius:12px;
+	-webkit-box-shadow: 0px 2px 14px #000;
+	box-shadow: 0px 2px 14px #000;
+	border-top:1px solid #FFF;
+	border-bottom:1px solid #FFF;
+}
+#title {
+	background-color:transparent;
+	border-bottom:3px solid #FFF;
+	color:#FFF;
+	font-size:20px;
+	font-family:Courier, monospace;
+	height:28px;
+	font-weight:bold;
+	width:220px;
+}
+#button {
+	cursor:pointer;
+	margin-top:20px;
+	float:right;
+	height:40px;
+	padding-left:24px;
+	padding-right:24px;
+	font-family:Arial, Helvetica, sans-serif;
+	font-weight:bold;
+	font-size:20px;
+	color:#FFF;
+	text-shadow: 0px -1px 0px #000000;
+	-webkit-border-radius:8px;
+	border-radius:8px;
+	border-top:1px solid #FFF;
+	-webkit-box-shadow: 0px 2px 14px #000;
+	box-shadow: 0px 2px 14px #000;
+	background-color: #62add6;
+	background-image:url(https://static.tumblr.com/maopbtg/ZHLmgtok7/button.png);
+	background-repeat:repeat-x;
+}
+#button:active {
+	zoom: 1;
+	filter: alpha(opacity=80);
+	opacity: 0.8;
+}
+#button:focus {
+	zoom: 1;
+	filter: alpha(opacity=80);
+	opacity: 0.8;
+}
+#wrapper {
+	width:700px;
+	height:auto;
+	margin-left:auto;
+	margin-right:auto;
+	margin-top:24px;
+	margin-bottom:100px;
+}
+.btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+    line-height: 60px;
+	width: 60px;
+	height: 60px;
+	background: #5C8374;
+	color: #fff;
+	font-family: 'Roboto', sans-serif;
+	font-size: 2em;
+	font-weight: 500;
+	border: none;
+	cursor: pointer;
+	text-transform: uppercase;
+	transition: .3s ease all;
+	border-radius: 50%;
+	position: relative;
+	overflow: hidden;
+}
+.btn span {
+	position: relative;
+	z-index: 2;
+	transition: .3s ease all;
+}
+.btn.red::after {
+	content: "";
+	width: 1px;
+	height: 1px;
+	background: none;
+	position: absolute;
+	z-index: 1;
+	top: 50%;
+	left: 50%;
+	transition: .5s ease-in-out all;
+	border-radius: 50%;
+	transform-origin: center;
+}
+
+.btn.red:hover::after {
+	transform: scale(200);
+	background: #c4302b;
+}
+.btn.blue2::after {
+	content: "";
+	width: 100%;
+	height: 300px;
+	background: #3b5998;
+	position: absolute;
+	z-index: 1;
+	top: -300px;
+	left: 0;
+	transition: .4s ease-in-out all;
+	border-radius: 0px 0px 300px 300px;
+}
+
+.btn.blue2:hover::after {
+	top: 0;
+}
+.btn.blue1::after {
+	content: "";
+	width: 100%;
+	height: 100%;
+	background: #00acee;
+	position: absolute;
+	z-index: 1;
+	top: -80px;
+	left: 0;
+	transition: .3s ease-in-out all;
+}
+
+.btn.blue1:hover::after {
+	top: 0;
+}
+
+.btn.green::after {
+	content: "";
+	width: 100%;
+	position: absolute;
+	z-index: 1;
+	top: 0;
+	left: calc(-100% - 80px);
+	border-bottom: 80px solid #1DB954;
+	border-right: 80px solid transparent;
+	transition: .4s ease-in-out all;
+}
+
+.btn.green:hover::after {
+	left: 0;
+}
+</style>
+<body>
+    <!-- HTML SUPER BAGUNÇADO 😜 -->
+    <div id="wrapper">
+            <div id="margin" style="font-weight: bold; color: #cacaca;font-size: 33px;">Titulo: <input id="title" type="text" name="title"></div>
+            <button class="btn blue2" title="Insira template de documento (doc , docx ou pdf)" id="mandaArquivo"><i class="fa fa-file-word-o"></i></button>
+            <input type="file" id="recebeArquivo" accept=".pdf,.doc,.docx" style="display: none;">
+            <button class="btn green" title="Insira dados do excel (xls ou xlsx)" id="mandaExcel"><i class="fa fa-file-excel-o"></i></button>
+            <input type="file" id="recebeExcel" accept=".xls,.xlsx,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" style="display: none;">
+            <textarea style="padding: 1em; margin: 1em 0em 1em 0em;" id="muda_texto"  rows="60" cols="90"></textarea> 
+            <button class="btn red" id="imprimeArquivo" title="Efetuar dowload do arquivo em pdf" onclick="imprimirPDF()"><i class="fa fa-download"></i></button>
+    </div>
+    
+    <script>
+     //atribui o clique do botão ao acionamento do arquivo   
+    $('#mandaArquivo').click(function () {
+        $('#recebeArquivo').click();
+    });
+
+     //atribui o clique do botão ao acionamento do arquivo   
+    $('#mandaExcel').click(function () {
+        $('#recebeExcel').click();
+    });
+
+    // Função que valida qual formato de arquivo de texto irá ser utilizado
+    async function handleFile(file) {
+        const extension = file.name.split('.').pop().toLowerCase();
+        
+        if (extension === 'pdf') {
+            await getTextFromPDF(file);
+        } else if (extension === 'docx') {
+            await getTextFromDocx(file);
+        } else if (extension === 'doc') {
+            await getTextFromDoc(file);
+        } else {
+            console.error('Formato de arquivo não suportado.');
+        }
+    }
+
+    // Função para ler arquivo Excel
+    function handleExcelFile(file) {
+        const reader = new FileReader();
+        reader.onload = function(event) {
+            const data = event.target.result;
+            const workbook = XLSX.read(data, {type: 'binary'});
+            workbook.SheetNames.forEach(sheetName => {
+                const worksheet = workbook.Sheets[sheetName];
+                const jsonData = XLSX.utils.sheet_to_json(worksheet);
+                replaceMarkers(jsonData);
+                // console.log(jsonData);
+            });
+        };
+
+        reader.readAsBinaryString(file);
+        
+    }
+
+    // Função para substituir marcadores de texto dinamicamente
+    function replaceMarkers(data) {
+        var text = $("#muda_texto").val();
+        data.forEach(obj => {
+            for (const key in obj) {
+                if (obj.hasOwnProperty(key)) {
+                    const regex = new RegExp("\\[" + key + "\\]", "g");
+                    text = text.replace(regex, obj[key]);
+                }
+            }
+        });
+        // console.log(text);
+        $("#muda_texto").val(text);
+    }
+
+    //mapear texto em pdf
+    async function getTextFromPDF(file) {
+        const reader = new FileReader();
+        reader.readAsArrayBuffer(file);
+        reader.onload = async function() {
+            const buffer = this.result;
+            const pdf = await pdfjsLib.getDocument(buffer).promise;
+            let text = '';
+            for (let i = 1; i <= pdf.numPages; i++) {
+                const page = await pdf.getPage(i);
+                text += await page.getText();
+            }
+            $('#muda_texto').val(text);
+        };
+    }
+
+    //mapear texto em docx
+    async function getTextFromDocx(file) {
+        const reader = new FileReader();
+        reader.readAsArrayBuffer(file);
+        reader.onload = async function() {
+            const arrayBuffer = this.result;
+            const result = await mammoth.extractRawText({arrayBuffer: arrayBuffer});
+            const text = result.value;
+            $('#muda_texto').val(text);
+        };
+    }
+
+    //mapear texto em doc
+    async function getTextFromDoc(file) {
+        const reader = new FileReader();
+        reader.readAsArrayBuffer(file);
+        reader.onload = async function() {
+            const arrayBuffer = this.result;
+            const docx = new JSdocx.DocxReader(arrayBuffer);
+            const text = docx.getFullText();
+            $('#muda_texto').val(text);
+            $('muda_texto').autoResize();
+        };
+    }
+
+    //instacia arquivo de texto
+    const fileInput = document.getElementById('recebeArquivo');
+    fileInput.addEventListener('change', function(event) {
+        const file = event.target.files[0];
+        handleFile(file);
+    });
+
+    //instacia arquivo de excel
+    const excelInput = document.getElementById('recebeExcel');
+    excelInput.addEventListener('change', function(event) {
+        const excel = event.target.files[0];
+        handleExcelFile(excel);
+    });
+
+    //realiza a impressao do pdf
+    function imprimirPDF() {
+        // Obtém a data atual
+        var dataAtual = new Date();
+
+        // Obtém o ano, mês e dia
+        var ano = dataAtual.getFullYear();
+        var mes = dataAtual.getMonth() + 1; // Os meses começam em zero, então adicionamos 1
+        var dia = dataAtual.getDate();
+
+        // Formata a data
+        var dataFormatada = dia + '-' + mes + '-' + ano;
+
+        // Obtém a hora, minutos e segundos
+        var horas = dataAtual.getHours();
+        var minutos = dataAtual.getMinutes();
+        var segundos = dataAtual.getSeconds();
+
+        // Formata a hora
+        var horaFormatada = horas + '-' + minutos + '-' + segundos;
+
+        // Obtém o texto do textarea
+        var texto = document.getElementById('muda_texto').value;
+
+        // Cria um novo documento PDF
+        var doc = new jsPDF();
+
+        // Define a margem e a largura da área de texto
+        var margemEsquerda = 10;
+        var margemDireita = 200;
+        var larguraTexto = margemDireita - margemEsquerda;
+
+        // Divide o texto em linhas que caibam na largura da página
+        var linhas = doc.splitTextToSize(texto, larguraTexto);
+
+        // Define a posição inicial para escrever o texto
+        var y = 10;
+
+        // Escreve cada linha no PDF
+        linhas.forEach(function(linha) {
+            // Verifica se a linha atual cabe na página
+            if (y > 280) { // Se a posição y for maior que a altura máxima da página (considerando margens), cria uma nova página
+                doc.addPage();
+                y = 10; // Reinicia a posição y para a nova página
+            }
+            // Adiciona a linha ao PDF
+            doc.text(linha, margemEsquerda, y);
+            y += 10; // Incrementa a posição y para a próxima linha
+        });
+
+        // valida se a um titulo preenchido, caso não utiliza titulo generico e depois Salva o PDF
+
+        var titulo = $("#title").val();
+
+        if (titulo) {
+            doc.save(titulo + '.pdf');
+        } else {
+            doc.save('peticao' + dataFormatada + '_' + horaFormatada + '.pdf');
+        }
+    }
+
+    </script>
+</body>
+</html>
